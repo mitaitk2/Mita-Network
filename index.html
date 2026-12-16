@@ -1,113 +1,149 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MitaNetwork | Minecraft Sunucu Ağı</title>
-    <meta name="description" content="MitaNetwork — Anarşi, Box PvP, SkyBlock, SMP ve daha fazlasını tek ağda buluşturan Minecraft sunucusu.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>MitaNetwork | Minecraft Sunucu Ağı</title>
+ <meta name="description" content="MitaNetwork — Anarşi, Box PvP, SkyBlock, SMP ve fazlası.">
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ <style>
+ :root {
+ --bg: #0d0d10;
+ --surface: #17171b;
+ --line: rgba(255, 255, 255, 0.08);
+ --ink: #eceaf0;
+ --ink-dim: #8f8f9c;
+ --accent: #ff2ecb;
+ --lime: #d4ff4d;
+ }
+
+ 
+{ margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; }
+
+ .navbar {
+ position: fixed; top: 0; left: 0; width: 100%;
+ background: rgba(13, 13, 16, 0.9);
+ backdrop-filter: blur(8px);
+ border-bottom: 1px solid var(--line);
+ z-index: 100;
+ }
+ .nav-container {
+ max-width: 1120px; margin: 0 auto; padding: 18px 24px;
+ display: flex; justify-content: space-between; align-items: center;
+ }
+ .brand { font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; display: flex; gap: 10px; align-items: center; }
+ .brand i, .brand span { color: var(--accent); }
+ .nav-links { display: flex; gap: 24px; list-style: none; }
+ .nav-links a { color: var(--ink-dim); text-decoration: none; font-size: 0.95rem; }
+ .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+ .hero {
+ max-width: 1120px; margin: 0 auto; padding: 160px 24px 100px;
+ display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: center;
+ }
+ .hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 20px; line-height: 1.15; }
+ .hero p { color: var(--ink-dim); margin-bottom: 32px; font-size: 1.05rem; max-width: 46ch; }
+
+ .ip-box {background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+ border-radius: 6px; padding: 16px 20px; display: inline-flex; align-items: center; gap: 14px;
+ cursor: pointer; font-family: monospace; font-size: 1.05rem;
+ }
+ .ip-box i { color: var(--ink-dim); }
+ .copy-badge { display: block; margin-top: 10px; color: var(--ink-dim); font-size: 0.85rem; }
+
+ .hero-side { border-left: 1px solid var(--line); padding-left: 40px; display: flex; flex-direction: column; gap: 28px; }
+ .hero-stat .num { font-size: 2.2rem; font-weight: 700; color: var(--accent); }
+ .hero-stat .label { color: var(--ink-dim); font-size: 0.9rem; margin-top: 2px; }
+
+ .features { max-width: 1120px; margin: 0 auto; padding: 60px 24px 100px; border-top: 1px solid var(--line); }
+ .feature-row { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 32px 0; border-bottom: 1px solid var(--line); }
+ .feature-row:first-child { padding-top: 0; }
+ .feature-row:last-child { border-bottom: none; }
+ .feature-row h3 { font-size: 1.3rem; display: flex; gap: 10px; align-items: center; }
+ .feature-row h3 i { color: var(--accent); }
+ .feature-row p { color: var(--ink-dim); }
+
+ .footer { border-top: 1px solid var(--line); padding: 30px 24px; text-align: center; color: var(--ink-dim); font-size: 0.9rem; }
+
+ @media (max-width: 860px) {
+ .hero { grid-template-columns: 1fr; padding-top: 130px; }
+ .hero-side { border-left: none; border-top: 1px solid var(--line); padding-left: 0; padding-top: 30px; flex-direction: row; gap: 30px; }
+ .feature-row { grid-template-columns: 1fr; gap: 10px; }
+ .nav-links { display: none; }
+ }
+ </style>
 </head>
 <body>
 
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="./" class="brand"><i class="fa-solid fa-cube"></i> Mita<span>Network</span></a>
-            <button class="mobile-toggle" id="mobile-toggle"><i class="fa-solid fa-bars"></i></button>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="./" class="active">Ana Sayfa</a></li>
-                <li><a href="hakkımızda/">Hakkımızda</a></li>
-                <li><a href="kurallar/">Kurallar</a></li>
-                <li><a href="yetkililer/">Yetkililer</a></li>
-                <li><a href="oyuncu/">Oyuncular</a></li>
-                <li><a href="başvuru/">Başvuru</a></li>
-            </ul>
-        </div>
-    </nav>
+ <nav class="navbar">
+ <div class="nav-container">
+ <a href="./" class="brand"><i class="fa-solid fa-cube"></i> Mita<span>Network</span></a>
+ <ul class="nav-links">
+ <li><a href="./" class="active">Ana Sayfa</a></li><li><a href="#features">Modlar</a></li>
+ </ul>
+ </div>
+ </nav>
 
-    <header class="hero">
-        <div class="hero-eyebrow-block">
-            <h1>Tek ağ,<br>dokuz farklı dünya.</h1>
-            <p>MitaNetwork; Anarşi'den Box PvP'ye, SkyBlock varyantlarından Yasak SMP'ye kadar tek bir Minecraft ağında birleşen sunucu topluluğudur.</p>
+ <header class="hero">
+ <div>
+ <h1>Tek ağ,<br>dokuz farklı dünya.</h1>
+ <p>MitaNetwork; Anarşi, Box PvP, SkyBlock ve daha fazlasını tek bir Minecraft ağında buluşturan sunucu topluluğudur.</p>
 
-            <div class="ip-box" onclick="copyIP()" title="IP Adresini Kopyala">
-                <i class="fa-solid fa-server"></i>
-                <span id="ip-text">worried-portugal.gl.joinmc.link</span>
-                <i class="fa-solid fa-copy"></i>
-            </div>
-            <span class="copy-badge" id="copy-badge">Kopyalamak için tıkla</span>
+ <div class="ip-box" onclick="copyIP()" title="Kopyala">
+ <i class="fa-solid fa-server"></i>
+ <span id="ip-text">worried-portugal.gl.joinmc.link</span>
+ <i class="fa-solid fa-copy"></i>
+ </div>
+ <span class="copy-badge" id="copy-badge">Kopyalamak için tıkla</span>
+ </div>
 
-            <div class="online-status">
-                <span class="status-dot"></span>
-                <span>Ağ aktif</span>
-            </div>
-        </div>
+ <div class="hero-side">
+ <div class="hero-stat">
+ <div class="num">9</div>
+ <div class="label">Sunucu Modu</div>
+ </div>
+ <div class="hero-stat">
+ <div class="num">1.20+</div>
+ <div class="label">Sürüm Desteği</div>
+ </div>
+ <div class="hero-stat">
+ <div class="num">7/24</div>
+ <div class="label">Aktif Altyapı</div>
+ </div>
+ </div>
+ </header>
 
-        <div class="hero-side">
-            <div class="hero-stat">
-                <div class="num">9</div>
-                <div class="label">Farklı sunucu modu</div>
-            </div>
-            <div class="hero-stat">
-                <div class="num">1.20+</div>
-                <div class="label">Sürüm desteği</div>
-            </div>
-            <div class="hero-stat">
-                <div class="num">7/24</div>
-                <div class="label">Kesintisiz erişim</div>
-            </div>
-        </div>
-    </header>
+ <section class="features" id="features">
+ <div class="feature-row">
+ <h3><i class="fa-solid fa-skull"></i> Anarşi</h3>
+ <p>Kural yok, sınır yok. Klanını kur, üssünü inşa et ve hayatta kal.</p>
+ </div>
+ <div class="feature-row">
+ <h3><i class="fa-solid fa-hand-fist"></i> Box PvP</h3>
+ <p>Dar arenalarda hızlı, yoğun ve doğrudan çatışma odaklı PvP deneyimi.</p>
+ </div>
+ <div class="feature-row">
+ <h3><i class="fa-solid fa-island-tropical"></i> SkyBlock</h3>
+ <p>Emek vererek büyüyen ya da hızlı ilerlenen iki farklı SkyBlock modu.</p>
+ </div>
+ <div class="feature-row">
+ <h3><i class="fa-solid fa-cubes"></i> TekBlok</h3>
+ <p>Tek bir bloktan başlayarak sonsuz kaynak ürettiğin hayatta kalma serüveni.</p>
+ </div>
+ </section>
 
-    <section class="features">
-        <div class="feature-row">
-            <h3><i class="fa-solid fa-skull"></i> Anarşi</h3>
-            <p>Kural yok, sınır yok. Klanını kur, üssünü inşa et, hayatta kalanlar kazanır.</p>
-        </div>
-        <div class="feature-row">
-            <h3><i class="fa-solid fa-hand-fist"></i> Box PvP</h3>
-            <p>Dar arenalarda hızlı, yoğun ve doğrudan çatışma odaklı PvP deneyimi.</p>
-        </div>
-        <div class="feature-row">
-            <h3><i class="fa-solid fa-paintbrush"></i> Creative</h3>
-            <p>Sınırsız kaynakla yapı kurma özgürlüğü — hayal ettiğin her şeyi inşa et.</p>
-        </div>
-        <div class="feature-row">
-            <h3><i class="fa-solid fa-island-tropical"></i> EmekSkyBlock & OPSkyBlock</h3>
-            <p>Tek bir adadan koca bir ekonomiye — emek verip büyüyen ya da OP eşyalarla hızlı ilerleyen iki farklı SkyBlock deneyimi.</p>
-        </div>
-        <div class="feature-row">
-            <h3><i class="fa-solid fa-cubes"></i> TekBlok</h3>
-            <p>Tek bir bloktan başlayarak sonsuz kaynak üreten, aşama aşama ilerlenen bir hayatta kalma modu.</p>
-        </div>
-        <div class="feature-row">
-            <h3><i class="fa-solid fa-fire"></i> Lav Yükseliyor</h3>
-            <p>Zamanla yükselen lavdan kaçarken en yükseğe tırmanmaya çalıştığın gerilimli bir mini oyun.</p>
-        </div>
-        <div class="feature-row">
-            <h3><i class="fa-solid fa-ban"></i> Yasak SMP</h3>
-            <p>Normalde yasak olan eşya ve mekaniklerin serbest bırakıldığı, kuralsız bir SMP deneyimi.</p>
-        </div>
-        <div class="feature-row">
-            <h3><i class="fa-solid fa-door-open"></i> Lobi</h3>
-            <p>Tüm modlara buradan geçiş yapılır — ağa ilk giriş noktan.</p>
-        </div>
-    </section>
+ <footer class="footer">
+ <p>&copy; 2026 MitaNetwork. Tüm hakları saklıdır.</p>
+ </footer>
 
-    <footer class="footer">
-        <div class="container footer-container">
-            <p>&copy; 2026 <span>MitaNetwork</span>. Tüm hakları saklıdır.</p>
-            <div class="social-links">
-                <a href="#" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                <a href="https://www.instagram.com/mita.itk2/" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://www.tiktok.com/@mita.itk2" target="_blank" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/main.js"></script>
+ <script>
+ function copyIP() {
+ const ip = document.getElementById('ip-text').innerText;
+ navigator.clipboard.writeText(ip);
+ const badge = document.getElementById('copy-badge');badge.innerText = 'Kopyalandı!';
+ setTimeout(() => badge.innerText = 'Kopyalamak için tıkla', 2000);
+ }
+ </script>
 </body>
 </html>
